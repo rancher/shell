@@ -20,14 +20,14 @@ jobs:
       attestations: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install gero
-        uses: rancherlabs/dep-fetch/actions/sync-deps@v0.3.1
+        uses: rancherlabs/dep-fetch/actions/sync-deps@8a6149811cd65a1a26cf738e1de1223a454020ab # v0.3.1
 
       - name: Check SemVer Characteristics
         id: semver_check
-        uses: rancher/orbs-automation/actions/classify-tag@v0.0.12
+        uses: rancher/orbs-automation/actions/classify-tag@65e213488b2b9424ae1c8ee5d259394d154dc611 # v0.0.12
 
       - name : "Read Secrets"
         uses : rancher-eio/read-vault-secrets@0da85151ad1f19ed7986c41587e45aac1ace74b6 # v3
@@ -60,7 +60,7 @@ jobs:
           gh release create "${TAG_NAME}" "${args[@]}"
 
       - name: Build and push image to docker.io and Prime Staging Registry
-        uses: rancher/ecm-distro-tools/actions/publish-image@086cd2f90ed82712e45701441a00e59b95b578c1 # v0.77.1
+        uses: rancher/ecm-distro-tools/actions/publish-image@c4025043b1e2af0a5a522f74b456b20f04e3d61e # v0.78.5
         with:
           image: shell
           tag: ${{ github.ref_name }}
@@ -77,7 +77,7 @@ jobs:
           prime-password: ${{ env.PRIME_STG_REGISTRY_PASSWORD }}
       - name: Build and push image to Prime Prod Registry
         if: steps.semver_check.outputs.IS_SEMVER == 'true' && steps.semver_check.outputs.HAS_PRERELEASE == 'false'
-        uses: rancher/ecm-distro-tools/actions/publish-image@086cd2f90ed82712e45701441a00e59b95b578c1 # v0.77.1
+        uses: rancher/ecm-distro-tools/actions/publish-image@c4025043b1e2af0a5a522f74b456b20f04e3d61e # v0.78.5
         with:
           image: shell
           tag: ${{ github.ref_name }}
