@@ -12,9 +12,15 @@ jobs:
       IS_SEMVER: ${{ steps.semver_check.outputs.IS_SEMVER }}
       HAS_PRERELEASE: ${{ steps.semver_check.outputs.HAS_PRERELEASE }}
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Install gero
+        uses: rancherlabs/dep-fetch/actions/sync-deps@v0.3.1
+
       - name: Check SemVer Characteristics
         id: semver_check
-        uses: rancher/shell/actions/check-semver@automation-core
+        uses: rancher/orbs-automation/actions/classify-tag@v0.0.12
 
   publish:
     needs: check-semver
