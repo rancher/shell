@@ -1,5 +1,6 @@
 /.dapper
 /.cache
+/.dep-fetch
 /bin
 /dist
 *.swp
