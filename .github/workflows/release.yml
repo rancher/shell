@@ -6,7 +6,7 @@ on:
       - 'v*'
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/rancher/ci-image/charts
@@ -98,13 +98,9 @@ jobs:
         run: gh release edit "${TAG_NAME}" --draft=false
 
   push-to-rancher:
-    needs: publish
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Push updates to rancher/rancher
-        uses: rancher/shell/actions/push-to-rancher@automation-core
-        with:
-          tag: ${{ github.ref_name }}
+    name: Push to rancher/rancher
+    needs: [ release ]
+    if: ${{ github.repository == 'rancher/shell' && needs.release.outputs.is_stable == 'true' }}
+    uses: ./.github/workflows/push-to-rancher.yml
+    with:
+      tag: ${{ github.ref_name }}
