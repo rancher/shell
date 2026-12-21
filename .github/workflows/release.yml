@@ -98,6 +98,9 @@ jobs:
         run: gh release edit "${TAG_NAME}" --draft=false
 
   push-to-rancher:
+    permissions:
+      contents: read
+      id-token: write
     name: Push to rancher/rancher
     needs: [ release ]
     if: ${{ github.repository == 'rancher/shell' && needs.release.outputs.is_stable == 'true' }}
