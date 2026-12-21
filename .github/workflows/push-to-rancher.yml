@@ -1,0 +1,86 @@
+name: Push to rancher/rancher
+
+on:
+  release:
+    types: [ published ]
+  # Remove the following ones after we confirm release triggers will work
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Shell tag to sync (e.g. v0.9.1-rc.1)'
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Shell tag to sync'
+        required: true
+        type: string
+
+jobs:
+  push-to-rancher:
+    name: Push to rancher/rancher
+    runs-on: ubuntu-latest
+    # gero derives the Rancher line from the tag, so one run per tag; serialize duplicates
+    # (e.g. both the release trigger and release.yml's call firing for the same tag).
+    concurrency:
+      group: push-to-rancher-${{ github.event.release.tag_name || inputs.tag }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    container:
+      image: ghcr.io/rancher/ci-image/go1.26
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: shell
+          persist-credentials: false
+
+      - name: Read GitHub App Credentials from Vault
+        if: github.repository == 'rancher/shell'
+        uses: rancher-eio/read-vault-secrets@0da85151ad1f19ed7986c41587e45aac1ace74b6 # v3
+        with:
+          secrets: |
+            secret/data/github/repo/${{ github.repository }}/github/pr-actions-write-app/credentials appId | APP_ID ;
+            secret/data/github/repo/${{ github.repository }}/github/pr-actions-write-app/credentials privateKey | PRIVATE_KEY
+
+      # Fetch a GitHub token scoped to just the rancher repository
+      - name: Generate GitHub App Token
+        if: github.repository == 'rancher/shell'
+        id: generate_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ env.APP_ID }}
+          private-key: ${{ env.PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: |
+            rancher
+
+      - name: Checkout rancher repository
+        if: github.repository == 'rancher/shell'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/rancher
+          token: ${{ steps.generate_token.outputs.token }}
+          path: rancher
+          # Allow making git push request later on
+          persist-credentials: true
+
+      - name: Install gero
+        uses: rancherlabs/dep-fetch/actions/sync-deps@8a6149811cd65a1a26cf738e1de1223a454020ab # v0.3.1
+        with:
+          config: shell/.bin-deps.yaml
+
+      - name: Push updates to rancher/rancher
+        if: github.repository == 'rancher/shell'
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
+          GERO_BOT_USER: "${{ steps.generate_token.outputs.app-slug }}[bot]"
+          GERO_UPSTREAM: origin
+        run: |
+          export GERO_CONFIG="$RUNNER_TEMP/gero.yaml"
+          gero init --search "$GITHUB_WORKSPACE"
+          gero ci:ship shell "$TAG"
