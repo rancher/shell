@@ -1,11 +1,11 @@
 name : Branch head Prerelease Images
 
 on:
-  workflow_call:
+  workflow_dispatch:
   push:
     branches:
       - main
-      - release/v[0-9]+.0
+      - release/v2.*
 
 permissions:
   contents: write # Upload artefacts to release.
