@@ -9,7 +9,7 @@
 | Project | shell (rancher/shell) |
 | Line | v2.16 |
 | Branch | main |
-| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `ce4cd64f8b7eaed57993f9e55e539ff281cb43b1` |
+| Templates | gero.yaml of automation-core at `b2a66c076ece383c87e755e4aaec1a3f1e9ad74e` |
 | Central config | bundle , built into gero |
 
 ## Files
