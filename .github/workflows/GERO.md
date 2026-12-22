@@ -9,7 +9,7 @@
 | Project | shell (rancher/shell) |
 | Line | v2.16 |
 | Branch | main |
-| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `b8ae83415f8f75b4af7ac1848a9e7097c189f42b` |
+| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `93e2ad34d2c73d22fcf9f6fbd607d22600598feb` |
 | Central config | bundle , built into gero |
 
 ## Files
@@ -18,13 +18,16 @@
 |---|---|---|---|
 | `.github/workflows/fossa.yml` | `templates/fossa.yml.tmpl` | `aed9692eb9f8f4d2e17a964b84baf1be9e570b7a` | `32c80ab6bcde21bfe409c84fd29fc64429fcb69e07c3610e1d62db5897a980c1` |
 | `.github/workflows/tests.yml` | `templates/tests.yml.tmpl` | `8a2c9603e8d9cc0e1f85ac9c912e1c0838d691cc` | `71abaf6a5bc636d6c91438e5e8ddd005ba54f295d27ab4a0676b6a64dcee6697` |
+| `.github/workflows/head-build.yml` | `templates/head-build.yml.tmpl` | `b342b4c0ec63097bd97ca98ea81c8a42181b107c` | `5ce372d8ebad001c380da621eae93aa112122dc8c71008b5a3fba418b33aeb3d` |
 
 ## Resolved
 
 | What | Resolved to |
 |---|---|
+| `action:actions/checkout@v6` | v6.1.0 at `d23441a48e516b6c34aea4fa41551a30e30af803` |
 | `action:actions/checkout@v7` | v7.0.1 at `3d3c42e5aac5ba805825da76410c181273ba90b1` |
 | `action:docker/setup-buildx-action@v4` | v4.4.1 at `f87e5991a6d7451dcb8d9637bfbc97413f497069` |
 | `action:docker/setup-qemu-action@v4` | v4.4.0 at `99012661954931238ded8c8b007157a8430204e1` |
 | `action:fossas/fossa-action@v2` | v2.0.0 at `29693cc50323968e039056be419b32989fc5880c` |
 | `action:rancher-eio/read-vault-secrets@v3` | v3 at `0da85151ad1f19ed7986c41587e45aac1ace74b6` |
+| `action:rancher/ecm-distro-tools/actions/publish-image@v0` | v0.78.5 at `c4025043b1e2af0a5a522f74b456b20f04e3d61e` |
