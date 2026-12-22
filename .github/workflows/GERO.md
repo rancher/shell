@@ -9,7 +9,7 @@
 | Project | shell (rancher/shell) |
 | Line | v2.16 |
 | Branch | main |
-| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `9851aa9742d0977216bcea2117b056de0ae825d4` |
+| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `ce4cd64f8b7eaed57993f9e55e539ff281cb43b1` |
 | Central config | bundle , built into gero |
 
 ## Files
@@ -23,6 +23,7 @@
 | `.github/workflows/port-pr.yaml` | `templates/port-pr.yaml.tmpl` | `606568d31a52fb437520593cf542c67d737cb6ba` | `71845468fe6eaae4a9469fa2ae6f5386021548cdccb8044690889684e22ddcdd` |
 | `.github/workflows/push-to-rancher.yml` | `templates/push-to-rancher.yml.tmpl` | `f4fec1b35a7366d045988cb680d666af9bd0957f` | `54eb2f865ea2ac4f728021bc5235c27bae36be857135e1c39bfe9f6f1c31f8d7` |
 | `.github/workflows/release.yml` | `templates/release.yml.tmpl` | `0aa195eb6ff66fa0ce254813ab1880c6fc6b07c2` | `ec7cb45e41ab0d708f778218cf6a6b4b5877a84a1ea114760b36b409115a0c86` |
+| `.github/workflows/renovate-vault.yml` | `templates/renovate-vault.yml.tmpl` | `88531cf41ced1c5fc4200a1f112ffdba99cf68b6` | `9e9f37125357683808a690b7b99b3c884b108cb9b9eb0c7023be360ac5d2fe70` |
 
 ## Resolved
 
@@ -37,4 +38,5 @@
 | `action:rancher-eio/read-vault-secrets@v3` | v3 at `0da85151ad1f19ed7986c41587e45aac1ace74b6` |
 | `action:rancher/ecm-distro-tools/actions/publish-image@v0` | v0.78.5 at `c4025043b1e2af0a5a522f74b456b20f04e3d61e` |
 | `action:rancher/orbs-automation/actions/classify-tag@v0` | v0.0.15 at `e6bff029a128fc16447c460389d727e5280a4bc4` |
+| `action:rancher/renovate-config/.github/workflows/renovate-vault.yml@v1` | v1.0.21 at `a245c64dfd1b472c304025adc5a31e36a20d297f` |
 | `action:rancherlabs/dep-fetch/actions/sync-deps@v0` | v0.3.1 at `8a6149811cd65a1a26cf738e1de1223a454020ab` |
