@@ -9,3 +9,4 @@ spec:
   workflows:
     - {template: templates/fossa.yml.tmpl}
     - {template: templates/tests.yml.tmpl}
+    - {template: templates/head-build.yml.tmpl}

@@ -2,10 +2,17 @@ name : Branch head Prerelease Images
 
 on:
   workflow_call:
-
+  push:
+    branches:
+      - main
+      - release/v[0-9]+.0
 
 permissions:
   contents: write # Upload artefacts to release.
+  # write is needed for:
+  # - OIDC for cosign's use in ecm-distro-tools/publish-image.
+  # - Read vault secrets in rancher-eio/read-vault-secrets.
+  id-token: write
 
 env:
   PUBLIC_REGISTRY: docker.io
@@ -18,7 +25,7 @@ jobs:
       image: ghcr.io/rancher/ci-image/charts
     steps:
       - name: Check out the repository to the runner
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: <% action:actions/checkout@v6 %>
       - name: Set Branch Tag and Other Variables
         id: set-vars
         run: bash ./.github/scripts/branch-tags.sh >> $GITHUB_OUTPUT
@@ -28,13 +35,6 @@ jobs:
       prev_tag: ${{ steps.set-vars.outputs.prev_tag }}
 
   publish-public:
-    permissions:
-      contents: read
-      # write is needed for:
-      # - OIDC for cosign's use in ecm-distro-tools/publish-image.
-      # - Read vault secrets in rancher-eio/read-vault-secrets.
-      id-token: write
-
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/rancher/ci-image/charts
@@ -42,27 +42,25 @@ jobs:
       - prebuild-env
     steps:
       - name: Check out repository code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: <% action:actions/checkout@v6 %>
 
       - name: Load Secrets from Vault
-        uses: rancher-eio/read-vault-secrets@0da85151ad1f19ed7986c41587e45aac1ace74b6 # v3
+        uses: <% action:rancher-eio/read-vault-secrets@v3 %>
         with:
           secrets: |
             secret/data/github/repo/${{ github.repository }}/dockerhub/rancher/credentials username | DOCKER_USERNAME ;
             secret/data/github/repo/${{ github.repository }}/dockerhub/rancher/credentials password | DOCKER_PASSWORD ;
 
       - name: Build and push all image variations
-        uses: rancher/ecm-distro-tools/actions/publish-image@8821b2e4aa18f762dc334f811f54e8f215771a68 # v0.66.2
+        uses: <% action:rancher/ecm-distro-tools/actions/publish-image@v0 %>
         with:
           image: ${{ vars.IMAGE_NAME || 'shell' }}
           tag: ${{ needs.prebuild-env.outputs.branch_static_tag }}
           platforms: "linux/amd64,linux/arm64"
-
           public-registry: ${{ env.PUBLIC_REGISTRY }}
           public-repo: ${{ vars.REPO || github.repository_owner }}
           public-username: ${{ env.DOCKER_USERNAME || vars.DOCKER_USERNAME || github.repository_owner }}
           public-password: ${{ env.DOCKER_PASSWORD || secrets.DOCKER_PASSWORD }}
-
           push-to-prime: false
 
       - name: Re-tag the static head image using the rolling tag
