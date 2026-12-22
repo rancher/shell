@@ -9,16 +9,16 @@
 | Project | shell (rancher/shell) |
 | Line | v2.16 |
 | Branch | main |
-| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `93e2ad34d2c73d22fcf9f6fbd607d22600598feb` |
+| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `381a01891d3aeb90b1903e32d4717d7329ac869e` |
 | Central config | bundle , built into gero |
 
 ## Files
 
 | File | Template | Template blob | SHA-256 |
 |---|---|---|---|
-| `.github/workflows/fossa.yml` | `templates/fossa.yml.tmpl` | `aed9692eb9f8f4d2e17a964b84baf1be9e570b7a` | `32c80ab6bcde21bfe409c84fd29fc64429fcb69e07c3610e1d62db5897a980c1` |
-| `.github/workflows/tests.yml` | `templates/tests.yml.tmpl` | `8a2c9603e8d9cc0e1f85ac9c912e1c0838d691cc` | `71abaf6a5bc636d6c91438e5e8ddd005ba54f295d27ab4a0676b6a64dcee6697` |
-| `.github/workflows/head-build.yml` | `templates/head-build.yml.tmpl` | `b342b4c0ec63097bd97ca98ea81c8a42181b107c` | `5ce372d8ebad001c380da621eae93aa112122dc8c71008b5a3fba418b33aeb3d` |
+| `.github/workflows/fossa.yml` | `templates/fossa.yml.tmpl` | `bfcfbbbfcb0a473a4bab4d095cd1ef5e0eb86355` | `88b09c9ef720d4ee02af320cb6a829d73b4628816037c8383a6a8e3a50fc6e09` |
+| `.github/workflows/tests.yml` | `templates/tests.yml.tmpl` | `0b620a6445e11c24227bc12e6cc738d2ccb4d7c0` | `6a4d702524fbda5a5d3d91dfb9dac1672fee5b513c26c811b1d613c556ed0ae9` |
+| `.github/workflows/head-build.yml` | `templates/head-build.yml.tmpl` | `9233b79c041db28612f9609a86ac270f5812a9a1` | `268d89aa02a8f29b56b6641023d24e4a560d58f4e92d6e5bed51d0e7925d0d0b` |
 
 ## Resolved
 
