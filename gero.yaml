@@ -10,3 +10,4 @@ spec:
     - {template: templates/fossa.yml.tmpl}
     - {template: templates/tests.yml.tmpl}
     - {template: templates/head-build.yml.tmpl}
+    - {template: templates/port-issue.yaml.tmpl}
