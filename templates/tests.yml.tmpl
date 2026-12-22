@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - release/v2.*
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/rancher/ci-image/charts
+    steps:
+    - name: Checkout code
+      uses: <% action:actions/checkout@v7 %>
+    - run: make validate
+
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/rancher/ci-image/charts
+    needs: [ validate ]
+    steps:
+    - name: Checkout code
+      uses: <% action:actions/checkout@v7 %>
+    - name: Setup QEMU
+      uses: <% action:docker/setup-qemu-action@v4 %>
+    - name: Setup Docker Buildx
+      uses: <% action:docker/setup-buildx-action@v4 %>
+    - run: make test

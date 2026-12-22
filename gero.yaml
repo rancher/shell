@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rancher/orbs-automation/main/generated/jsonschema/gero.schema.json
+# For now only `kind: WorkflowsConfig` is allowed in a repo's gero.yaml; any other kind
+# is an error. This file is only used for GH workflow rendering.
+---
+apiVersion: config.gero/v1alpha3
+kind: WorkflowsConfig
+name: shell
+spec:
+  workflows:
+    - {template: templates/fossa.yml.tmpl}
+    - {template: templates/tests.yml.tmpl}
+    - {template: templates/head-build.yml.tmpl}
+    - {template: templates/port-issue.yaml.tmpl}
+    - {template: templates/port-pr.yaml.tmpl}
+    - {template: templates/push-to-rancher.yml.tmpl}
+    - {template: templates/release.yml.tmpl}
+    - {template: templates/renovate-vault.yml.tmpl}
