@@ -9,7 +9,7 @@
 | Project | shell (rancher/shell) |
 | Line | v2.16 |
 | Branch | main |
-| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `38e9f37047f4822060fcdd4edabf9388a74d6009` |
+| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `95fe9e248751a49bfda8c9ad54d70dcdc18f300c` |
 | Central config | bundle , built into gero |
 
 ## Files
@@ -21,6 +21,7 @@
 | `.github/workflows/head-build.yml` | `templates/head-build.yml.tmpl` | `9233b79c041db28612f9609a86ac270f5812a9a1` | `268d89aa02a8f29b56b6641023d24e4a560d58f4e92d6e5bed51d0e7925d0d0b` |
 | `.github/workflows/port-issue.yaml` | `templates/port-issue.yaml.tmpl` | `5f10aec5d4b6d11cf49dc69e692e258d5ae1d864` | `d0972488cecad243659d23a376683bcc8561bd2afb1fb32bf178e644713eced1` |
 | `.github/workflows/port-pr.yaml` | `templates/port-pr.yaml.tmpl` | `606568d31a52fb437520593cf542c67d737cb6ba` | `71845468fe6eaae4a9469fa2ae6f5386021548cdccb8044690889684e22ddcdd` |
+| `.github/workflows/push-to-rancher.yml` | `templates/push-to-rancher.yml.tmpl` | `f4fec1b35a7366d045988cb680d666af9bd0957f` | `54eb2f865ea2ac4f728021bc5235c27bae36be857135e1c39bfe9f6f1c31f8d7` |
 
 ## Resolved
 
@@ -28,8 +29,10 @@
 |---|---|
 | `action:actions/checkout@v6` | v6.1.0 at `d23441a48e516b6c34aea4fa41551a30e30af803` |
 | `action:actions/checkout@v7` | v7.0.1 at `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| `action:actions/create-github-app-token@v3` | v3.5.0 at `acaece7d8da19e4b5d04e168913c70a76932682e` |
 | `action:docker/setup-buildx-action@v4` | v4.4.1 at `f87e5991a6d7451dcb8d9637bfbc97413f497069` |
 | `action:docker/setup-qemu-action@v4` | v4.4.0 at `99012661954931238ded8c8b007157a8430204e1` |
 | `action:fossas/fossa-action@v2` | v2.0.0 at `29693cc50323968e039056be419b32989fc5880c` |
 | `action:rancher-eio/read-vault-secrets@v3` | v3 at `0da85151ad1f19ed7986c41587e45aac1ace74b6` |
 | `action:rancher/ecm-distro-tools/actions/publish-image@v0` | v0.78.5 at `c4025043b1e2af0a5a522f74b456b20f04e3d61e` |
+| `action:rancherlabs/dep-fetch/actions/sync-deps@v0` | v0.3.1 at `8a6149811cd65a1a26cf738e1de1223a454020ab` |
