@@ -12,3 +12,4 @@ spec:
     - {template: templates/head-build.yml.tmpl}
     - {template: templates/port-issue.yaml.tmpl}
     - {template: templates/port-pr.yaml.tmpl}
+    - {template: templates/push-to-rancher.yml.tmpl}
