@@ -9,7 +9,7 @@
 | Project | shell (rancher/shell) |
 | Line | v2.16 |
 | Branch | main |
-| Templates | gero.yaml of gero-ci-2026-12-22-automation-core at `a4eb3e916c36e621ab816f028b3f4f2a125b3bee` |
+| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `b8ae83415f8f75b4af7ac1848a9e7097c189f42b` |
 | Central config | bundle , built into gero |
 
 ## Files
@@ -17,11 +17,14 @@
 | File | Template | Template blob | SHA-256 |
 |---|---|---|---|
 | `.github/workflows/fossa.yml` | `templates/fossa.yml.tmpl` | `aed9692eb9f8f4d2e17a964b84baf1be9e570b7a` | `32c80ab6bcde21bfe409c84fd29fc64429fcb69e07c3610e1d62db5897a980c1` |
+| `.github/workflows/tests.yml` | `templates/tests.yml.tmpl` | `8a2c9603e8d9cc0e1f85ac9c912e1c0838d691cc` | `71abaf6a5bc636d6c91438e5e8ddd005ba54f295d27ab4a0676b6a64dcee6697` |
 
 ## Resolved
 
 | What | Resolved to |
 |---|---|
 | `action:actions/checkout@v7` | v7.0.1 at `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| `action:docker/setup-buildx-action@v4` | v4.4.1 at `f87e5991a6d7451dcb8d9637bfbc97413f497069` |
+| `action:docker/setup-qemu-action@v4` | v4.4.0 at `99012661954931238ded8c8b007157a8430204e1` |
 | `action:fossas/fossa-action@v2` | v2.0.0 at `29693cc50323968e039056be419b32989fc5880c` |
 | `action:rancher-eio/read-vault-secrets@v3` | v3 at `0da85151ad1f19ed7986c41587e45aac1ace74b6` |
