@@ -9,7 +9,7 @@
 | Project | shell (rancher/shell) |
 | Line | v2.16 |
 | Branch | main |
-| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `29ee5af2583f4274851a8f471607aa95b7f2e26b` |
+| Templates | gero.yaml of gero-ci-tmpl-2026-12-22-automation-core at `38e9f37047f4822060fcdd4edabf9388a74d6009` |
 | Central config | bundle , built into gero |
 
 ## Files
@@ -20,6 +20,7 @@
 | `.github/workflows/tests.yml` | `templates/tests.yml.tmpl` | `0b620a6445e11c24227bc12e6cc738d2ccb4d7c0` | `6a4d702524fbda5a5d3d91dfb9dac1672fee5b513c26c811b1d613c556ed0ae9` |
 | `.github/workflows/head-build.yml` | `templates/head-build.yml.tmpl` | `9233b79c041db28612f9609a86ac270f5812a9a1` | `268d89aa02a8f29b56b6641023d24e4a560d58f4e92d6e5bed51d0e7925d0d0b` |
 | `.github/workflows/port-issue.yaml` | `templates/port-issue.yaml.tmpl` | `5f10aec5d4b6d11cf49dc69e692e258d5ae1d864` | `d0972488cecad243659d23a376683bcc8561bd2afb1fb32bf178e644713eced1` |
+| `.github/workflows/port-pr.yaml` | `templates/port-pr.yaml.tmpl` | `606568d31a52fb437520593cf542c67d737cb6ba` | `71845468fe6eaae4a9469fa2ae6f5386021548cdccb8044690889684e22ddcdd` |
 
 ## Resolved
 
