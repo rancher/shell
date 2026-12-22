@@ -11,3 +11,4 @@ spec:
     - {template: templates/tests.yml.tmpl}
     - {template: templates/head-build.yml.tmpl}
     - {template: templates/port-issue.yaml.tmpl}
+    - {template: templates/port-pr.yaml.tmpl}
