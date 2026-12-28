@@ -50,6 +50,19 @@
       "extends": [
         "github>rancher/renovate-config:rancher-2.12#release"
       ]
+    },
+    {
+      "description": "Patch and minor updates automerge, Kubernetes minors and every major stay manual",
+      "matchBaseBranches": [
+        "main",
+        "release/v2.15",
+        "release/v2.14",
+        "release/v2.13",
+        "release/v2.12"
+      ],
+      "extends": [
+        "github>rancher/renovate-config:automerge#release"
+      ]
     }
   ]
 }
