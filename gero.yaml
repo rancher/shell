@@ -15,3 +15,5 @@ spec:
     - {template: templates/push-to-rancher.yml.tmpl}
     - {template: templates/release.yml.tmpl}
     - {template: templates/renovate-vault.yml.tmpl}
+    # workflow_run and schedule only start from the default branch, so main's line only
+    - {template: templates/auto-approve-bot-prs.yml.tmpl, lines: {since: v2.16}}
