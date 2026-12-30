@@ -24,6 +24,7 @@
 | `.github/workflows/push-to-rancher.yml` | `templates/push-to-rancher.yml.tmpl` | `f4fec1b35a7366d045988cb680d666af9bd0957f` | `54eb2f865ea2ac4f728021bc5235c27bae36be857135e1c39bfe9f6f1c31f8d7` |
 | `.github/workflows/release.yml` | `templates/release.yml.tmpl` | `0aa195eb6ff66fa0ce254813ab1880c6fc6b07c2` | `ec7cb45e41ab0d708f778218cf6a6b4b5877a84a1ea114760b36b409115a0c86` |
 | `.github/workflows/renovate-vault.yml` | `templates/renovate-vault.yml.tmpl` | `88531cf41ced1c5fc4200a1f112ffdba99cf68b6` | `9e9f37125357683808a690b7b99b3c884b108cb9b9eb0c7023be360ac5d2fe70` |
+| `.github/workflows/auto-approve-bot-prs.yml` | `templates/auto-approve-bot-prs.yml.tmpl` | `5ed141398dc407a1e176a7ecace7b744ea2ead7e` | `9df2267cb92631279fba913c0c501fc17a2fa4189ac4aac7b575d4a4721f5e21` |
 
 ## Resolved
 
